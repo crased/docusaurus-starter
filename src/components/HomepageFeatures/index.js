@@ -4,44 +4,48 @@ import styles from './styles.module.css';
 
 const FeatureList = [
   {
-    title: 'Easy to Use',
-    Svg: require('@site/static/img/undraw_docusaurus_mountain.svg').default,
-    description: (
-      <>
-        Docusaurus was designed from the ground up to be easily installed and
-        used to get your website up and running quickly.
-      </>
-    ),
+    icon: '\u{1F3AE}',
+    title: 'Game Automation',
+    description:
+      'Run games via Wine or native Linux, capture screenshots, read live memory state, and generate intelligent bot scripts with LLM-powered code generation.',
   },
   {
-    title: 'Focus on What Matters',
-    Svg: require('@site/static/img/undraw_docusaurus_tree.svg').default,
-    description: (
-      <>
-        Docusaurus lets you focus on your docs, and we&apos;ll do the chores. Go
-        ahead and move your docs into the <code>docs</code> directory.
-      </>
-    ),
+    icon: '\u{1F441}',
+    title: 'Computer Vision',
+    description:
+      'Built-in annotation tool, YOLO11/YOLO26 training pipeline, and a self-learning play-annotate-train loop for continuous improvement.',
   },
   {
-    title: 'Powered by React',
-    Svg: require('@site/static/img/undraw_docusaurus_react.svg').default,
-    description: (
-      <>
-        Extend or customize your website layout by reusing React. Docusaurus can
-        be extended while reusing the same header and footer.
-      </>
-    ),
+    icon: '\u{1F4CA}',
+    title: 'Performance Analysis',
+    description:
+      'Game diagnostics: engine configs, runtime environment, ProtonDB data, Wine/DXVK prefix scanning, known fixes, and LLM-generated reports.',
+  },
+  {
+    icon: '\u{1F9E0}',
+    title: 'Memory Reading',
+    description:
+      'Four-layer Mono/Unity memory reading system -- from raw process_vm_readv up to config-driven game state with pointer chain traversal.',
+  },
+  {
+    icon: '\u{1F916}',
+    title: 'Three-Domain Bots',
+    description:
+      'Read-Fuse-Dispatch-Act architecture. Combines memory telemetry and YOLO spatial detections to drive navigation and combat strategies.',
+  },
+  {
+    icon: '\u{1F527}',
+    title: 'Engine Detection',
+    description:
+      'Automatically identifies Unreal Engine 3/4, Unity, Void Engine, and id Tech from directory structure, then adapts analysis accordingly.',
   },
 ];
 
-function Feature({Svg, title, description}) {
+function Feature({icon, title, description}) {
   return (
     <div className={clsx('col col--4')}>
-      <div className="text--center">
-        <Svg className={styles.featureSvg} role="img" />
-      </div>
-      <div className="text--center padding-horiz--md">
+      <div className={styles.featureCard}>
+        <span className={styles.featureIcon}>{icon}</span>
         <Heading as="h3">{title}</Heading>
         <p>{description}</p>
       </div>
@@ -51,7 +55,7 @@ function Feature({Svg, title, description}) {
 
 export default function HomepageFeatures() {
   return (
-    <section className={styles.features}>
+    <section className={clsx('features-section', styles.features)}>
       <div className="container">
         <div className="row">
           {FeatureList.map((props, idx) => (

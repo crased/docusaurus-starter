@@ -1,47 +1,63 @@
 ---
 sidebar_position: 1
+slug: /intro
+title: Introduction
 ---
 
-# Tutorial Intro
+# Paper Engine
 
-Let's discover **Docusaurus in less than 5 minutes**.
+A game automation, computer vision, and performance analysis framework. Combines Wine game execution, memory reading, YOLO object detection, and LLM-powered game analysis to build intelligent game bots and diagnose game performance issues.
 
-## Getting Started
+Designed for **bug detection**, **automated testing**, **game QA**, and **Linux gaming diagnostics**.
 
-Get started by **creating a new site**.
+:::caution Work in Progress
+Paper Engine is under active development. Expect breaking changes.
+:::
 
-Or **try Docusaurus immediately** with **[docusaurus.new](https://docusaurus.new)**.
+## What It Does
 
-### What you'll need
+Paper Engine has two main systems:
 
-- [Node.js](https://nodejs.org/en/download/) version 20.0 or above:
-  - When installing Node.js, you are recommended to check all checkboxes related to dependencies.
+### Game Automation Pipeline
 
-## Generate a new site
+1. **Game Execution** -- Runs game executables (Windows via Wine, Linux native, scripts)
+2. **Memory Reading** -- Reads live game state from Mono/Unity games (HP, scene, loading, etc.)
+3. **Screenshot Capture** -- Captures gameplay at configurable intervals
+4. **Annotation** -- Built-in annotation tool for object detection labelling
+5. **YOLO Training** -- Trains YOLO11/YOLO26 models on annotated gameplay data
+6. **Bot Generation** -- LLM generates Python bot scripts using YOLO + game controls
+7. **Self-Learning** -- Automated play-annotate-train loop
 
-Generate a new Docusaurus site using the **classic template**.
+### Multi-Source Game Performance Analysis
 
-The classic template will automatically be added to your project after you run the command:
+Analyzes any game's performance by collecting data from up to 6 sources:
+
+| Source | Description |
+|--------|-------------|
+| Engine configs | Scans game directory for `.ini`, `.cfg`, `.log`, benchmark data |
+| Engine detection | Identifies UE3, UE4, Unity, Void Engine/id Tech from directory structure |
+| Community data | Fetches ProtonDB API for compatibility ratings and report counts |
+| Wine/DXVK prefix | Reads Proton version, DXVK state cache size, DLL overrides, env vars |
+| Known fixes | Checks for game-specific community fixes |
+| LLM analysis | Feeds all sources to an LLM acting as a game engine QA expert |
+
+## Requirements
+
+- **OS**: Linux (tested on Arch/Wayland). macOS partially supported. Windows not supported.
+- **Python**: 3.8+
+- **Wine**: For running Windows games
+- **LLM provider**: Anthropic Claude (default), Google Gemini, or OpenAI
+
+## Quick Start
 
 ```bash
-npm init docusaurus@latest my-website classic
+# Install dependencies
+pip install pynput python-dotenv pyyaml customtkinter anthropic
+pip install ultralytics  # For YOLO training
+
+# Launch the GUI
+python gui_app.py
+
+# Or use the CLI for game analysis
+python -m pipeline.game_feedback --game-dir /path/to/game/
 ```
-
-You can type this command into Command Prompt, Powershell, Terminal, or any other integrated terminal of your code editor.
-
-The command also installs all necessary dependencies you need to run Docusaurus.
-
-## Start your site
-
-Run the development server:
-
-```bash
-cd my-website
-npm run start
-```
-
-The `cd` command changes the directory you're working with. In order to work with your newly created Docusaurus site, you'll need to navigate the terminal there.
-
-The `npm run start` command builds your website locally and serves it through a development server, ready for you to view at http://localhost:3000/.
-
-Open `docs/intro.md` (this page) and edit some lines: the site **reloads automatically** and displays your changes.
