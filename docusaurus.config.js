@@ -15,7 +15,7 @@ const config = {
   baseUrl: '/',
 
   organizationName: 'papercore',
-  projectName: 'docusaurus-starter',
+  projectName: 'paper_docs',
 
   onBrokenLinks: 'throw',
 
@@ -32,7 +32,7 @@ const config = {
         docs: {
           sidebarPath: './sidebars.js',
           editUrl:
-            'https://github.com/papercore/docusaurus-starter/tree/main/',
+            'https://github.com/crased/paper_docs/tree/main/',
         },
         blog: false,
         theme: {
@@ -64,7 +64,7 @@ const config = {
             label: 'Docs',
           },
           {
-            href: 'https://github.com/papercore/docusaurus-starter',
+            href: 'https://github.com/crased/paper_docs',
             label: 'GitHub',
             position: 'right',
           },
@@ -87,7 +87,7 @@ const config = {
             items: [
               {
                 label: 'GitHub',
-                href: 'https://github.com/papercore/docusaurus-starter',
+                href: 'https://github.com/crased/paper_docs',
               },
             ],
           },
